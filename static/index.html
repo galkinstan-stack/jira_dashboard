@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калининградская область · Оценка качества оказания услуг</title>
+<style>
+:root{
+  --bg:#06080b; --bg2:#0b0f15; --elev:rgba(255,255,255,.045); --elev2:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.085); --border-strong:rgba(255,255,255,.16);
+  --text:#f5f7fa; --text2:#c7cedb; --muted:#8a93a3; --faint:#5d6676;
+  --accent:#2f7cff; --accent2:#64d2ff; --green:#30d158; --orange:#ff9f0a; --red:#ff453a; --purple:#bf5af2; --yellow:#ffd60a;
+  --radius:22px; --radius-sm:14px; --radius-xs:10px;
+  --shadow:0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI Variable","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,"Cascadia Mono","Segoe UI Mono",Consolas,monospace;
+}
+html[data-theme="light"]{
+  --bg:#eef1f6; --bg2:#ffffff; --elev:#ffffff; --elev2:#f5f7fb;
+  --border:rgba(15,23,42,.08); --border-strong:rgba(15,23,42,.16);
+  --text:#0b1220; --text2:#2b3547; --muted:#4f5b70; --faint:#7c889c;
+  --shadow:0 18px 50px rgba(15,23,42,.10), inset 0 1px 0 rgba(255,255,255,.7);
+}
+*{box-sizing:border-box}
+html,html{height:100%}body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
+  -webkit-font-smoothing:antialiased; font-size:15px; line-height:1.45;
+  overflow-x:hidden; transition:background .4s ease,color .3s ease;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(47,124,255,.22), transparent 62%),
+    radial-gradient(800px 480px at 92% 4%, rgba(100,210,255,.13), transparent 60%),
+    radial-gradient(900px 600px at 55% 110%, rgba(48,209,88,.08), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+html[data-theme="light"] body::before{
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(47,124,255,.13), transparent 62%),
+    radial-gradient(800px 480px at 92% 4%, rgba(100,210,255,.13), transparent 60%),
+    linear-gradient(180deg,#f6f8fc 0%,#eef1f6 100%);
+}
+::selection{background:rgba(47,124,255,.35)}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.hidden{display:none !important}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.muted{color:var(--muted)}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  background:color-mix(in srgb, var(--bg) 72%, transparent);
+  border-bottom:1px solid var(--border);
+}
+.topbar-in{display:flex;align-items:center;gap:18px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,#2f7cff 0%,#64d2ff 100%);
+  box-shadow:0 8px 24px rgba(47,124,255,.45), inset 0 1px 0 rgba(255,255,255,.35);
+  color:#fff;font-weight:800;font-size:18px;letter-spacing:-.5px;
+}
+.brand-title{font-size:15px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;
+  background:var(--elev);border:1px solid var(--border);font-size:13px;color:var(--text2);white-space:nowrap;
+}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;height:40px;padding:0 18px;border-radius:999px;
+  border:1px solid var(--border);background:var(--elev);color:var(--text);cursor:pointer;font-weight:600;font-size:14px;
+  transition:transform .15s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .2s;
+  white-space:nowrap;text-decoration:none;
+}
+.btn:hover{background:var(--elev2);border-color:var(--border-strong);text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.primary{
+  background:linear-gradient(180deg,#3d8bff,#1f6cf0);border-color:rgba(120,180,255,.5);color:#fff;
+  box-shadow:0 10px 28px rgba(47,124,255,.35), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn.icon{width:40px;padding:0}
+.btn svg{width:17px;height:17px;flex:none}
+.spinner{width:17px;height:17px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- auth ---------- */
+.auth-wrap{min-height:calc(100vh - 0px);display:flex;align-items:center;justify-content:center;padding:56px 24px 72px}
+.auth-card{
+  width:min(560px,100%);background:var(--elev);border:1px solid var(--border);border-radius:28px;
+  box-shadow:var(--shadow);padding:38px 38px 32px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  animation:rise .6s cubic-bezier(.2,.8,.2,1) both;
+  position:relative;overflow:hidden;
+}
+.auth-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(100,210,255,.55),transparent);
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.auth-head{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.auth-head .logo{width:48px;height:48px;border-radius:15px;font-size:22px}
+.auth-head b{display:block;font-size:16px;letter-spacing:-.01em}
+.auth-head span{display:block;font-size:12.5px;color:var(--muted)}
+.auth-card h1{font-size:34px;line-height:1.08;letter-spacing:-.035em;margin:0 0 10px;font-weight:700}
+.auth-card p.lead{color:var(--muted);margin:0 0 26px;font-size:14.5px;max-width:46ch}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.wide{grid-column:1/-1}
+.field label{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.01em;padding-left:2px}
+.control{
+  height:48px;border-radius:14px;border:1px solid var(--border);background:var(--elev2);
+  padding:0 14px;color:var(--text);outline:none;width:100%;
+  transition:border-color .2s,box-shadow .2s,background .2s;font-size:14.5px;
+}
+.control:focus{border-color:rgba(47,124,255,.75);box-shadow:0 0 0 4px rgba(47,124,255,.18)}
+.control::placeholder{color:var(--faint)}
+input[type="date"].control{color-scheme:dark}
+html[data-theme="light"] input[type="date"].control{color-scheme:light}
+.pw-wrap{position:relative}
+.pw-wrap .control{padding-right:46px}
+.pw-toggle{
+  position:absolute;right:6px;top:6px;width:36px;height:36px;border-radius:10px;border:0;background:transparent;
+  color:var(--muted);cursor:pointer;display:grid;place-items:center;
+}
+.pw-toggle:hover{background:var(--elev2);color:var(--text)}
+.pw-toggle svg{width:19px;height:19px}
+.hint-row{
+  display:flex;align-items:center;gap:9px;margin:14px 2px 0;font-size:12.5px;color:var(--muted);
+}
+.hint-row svg{width:15px;height:15px;flex:none;opacity:.8}
+.period-preview{
+  margin:18px 0 0;padding:12px 16px;border-radius:14px;border:1px dashed var(--border-strong);
+  background:color-mix(in srgb,var(--accent) 7%,transparent);font-size:13px;color:var(--text2);display:flex;gap:10px;align-items:center;
+}
+.period-preview b{color:var(--text);font-weight:600}
+.period-preview svg{width:16px;height:16px;color:var(--accent2);flex:none}
+.auth-error{
+  margin-top:16px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,69,58,.35);
+  background:rgba(255,69,58,.10);color:#ff9b93;font-size:13.5px;display:flex;gap:10px;align-items:flex-start;
+}
+html[data-theme="light"] .auth-error{color:#b3261e}
+.auth-error svg{width:17px;height:17px;flex:none;margin-top:1px}
+.auth-actions{margin-top:24px;display:flex;align-items:center;gap:14px}
+.auth-actions .btn{height:50px;padding:0 26px;font-size:15px;flex:1}
+.auth-foot{margin-top:18px;font-size:12px;color:var(--faint);text-align:center}
+
+/* ---------- loading ---------- */
+.loading-wrap{min-height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center;padding:40px}
+.loading-card{width:min(460px,100%);text-align:center;padding:40px 32px;border-radius:26px;border:1px solid var(--border);background:var(--elev);box-shadow:var(--shadow)}
+.ring{width:76px;height:76px;margin:0 auto 22px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .track{fill:none;stroke:var(--border);stroke-width:5}
+.ring .bar{fill:none;stroke:url(#lg);stroke-width:5;stroke-linecap:round;stroke-dasharray:213;stroke-dashoffset:150;animation:ring 1.3s ease-in-out infinite}
+@keyframes ring{0%{stroke-dashoffset:210}50%{stroke-dashoffset:70}100%{stroke-dashoffset:210}}
+.loading-card h3{margin:0 0 6px;font-size:19px;letter-spacing:-.02em}
+.loading-card p{margin:0;color:var(--muted);font-size:13.5px}
+
+/* ---------- dashboard ---------- */
+.dash{padding:30px 0 64px}
+.hero{display:flex;align-items:flex-end;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+.hero h1{margin:0;font-size:40px;line-height:1.05;letter-spacing:-.04em;font-weight:700}
+.hero p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.hero-right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:16px}
+.kpi{
+  border-radius:var(--radius);border:1px solid var(--border);background:var(--elev);padding:20px 20px 18px;
+  box-shadow:var(--shadow);backdrop-filter:blur(18px);position:relative;overflow:hidden;
+  animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms);
+}
+.kpi::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(320px 120px at 100% 0%, color-mix(in srgb,var(--k,var(--accent)) 16%, transparent), transparent 70%)}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.kpi-label{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.01em}
+.kpi-ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--k,var(--accent)) 16%,transparent);color:var(--k,var(--accent))}
+.kpi-ico svg{width:18px;height:18px}
+.kpi-value{font-size:38px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.kpi-value small{font-size:20px;font-weight:650;margin-left:2px;color:var(--muted);letter-spacing:-.02em}
+.kpi-sub{margin-top:9px;font-size:12.5px;color:var(--muted)}
+.kpi-sub b{color:var(--text);font-weight:600}
+.kpi-bar{height:5px;border-radius:99px;background:var(--elev2);margin-top:12px;overflow:hidden}
+.kpi-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--k,var(--accent)),color-mix(in srgb,var(--k,var(--accent)) 55%,#fff));width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+
+.grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px}
+.grid-2.rev{grid-template-columns:1fr 1fr}
+.card{
+  border-radius:var(--radius);border:1px solid var(--border);background:var(--elev);box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);padding:22px 24px;animation:rise .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.card-title{font-size:15.5px;font-weight:650;letter-spacing:-.01em}
+.card-note{font-size:12px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text2)}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+/* priority bars */
+.pbars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:210px;padding:6px 2px 0}
+.pbar{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.pbar-val{font-size:14px;font-weight:650;letter-spacing:-.02em}
+.pbar-track{width:100%;max-width:78px;height:140px;border-radius:14px;background:var(--elev2);position:relative;overflow:hidden;border:1px solid var(--border)}
+.pbar-fill{position:absolute;left:0;right:0;bottom:0;border-radius:12px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);background:linear-gradient(180deg,var(--c1),var(--c2));}
+.pbar-target{position:absolute;left:-2px;right:-2px;border-top:1.5px dashed rgba(255,255,255,.55);z-index:2}
+html[data-theme="light"] .pbar-target{border-top-color:rgba(15,23,42,.45)}
+.pbar-target::after{content:attr(data-label);position:absolute;right:2px;top:-16px;font-size:10px;color:var(--muted);white-space:nowrap}
+.pbar-name{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.2}
+.pbar-sub{font-size:11.5px;color:var(--faint)}
+
+/* donut */
+.donut-wrap{display:flex;align-items:center;gap:22px}
+.donut{position:relative;flex:none;width:168px;height:168px}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:16;transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}
+.donut-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.donut-center b{display:block;font-size:28px;letter-spacing:-.04em;line-height:1}
+.donut-center span{font-size:11.5px;color:var(--muted)}
+.donut-legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.dl-row{display:flex;align-items:center;gap:9px;font-size:13px}
+.dl-row i{width:9px;height:9px;border-radius:3px;flex:none}
+.dl-row .dl-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2)}
+.dl-row .dl-val{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* timeline */
+.tl-svg{width:100%;height:190px;display:block;overflow:visible}
+.tl-ticks{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--faint)}
+
+/* services */
+.sbars{display:flex;flex-direction:column;gap:13px}
+.sbar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 34px;align-items:center;gap:12px;font-size:12.5px}
+.sbar-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2)}
+.sbar-track{height:8px;border-radius:99px;background:var(--elev2);overflow:hidden}
+.sbar-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(47,124,255,.95),rgba(100,210,255,.95));width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.sbar b{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+
+/* report tables */
+.section-label{display:flex;align-items:center;gap:10px;margin:26px 2px 12px;font-size:12.5px;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}
+.section-label::after{content:"";flex:1;height:1px;background:var(--border)}
+.report-card{padding:0;overflow:hidden;margin-bottom:16px}
+.report-title{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:flex-start}
+.report-title .badge{width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;background:rgba(47,124,255,.14);color:var(--accent2)}
+.report-title .badge svg{width:18px;height:18px}
+.report-title h3{margin:0;font-size:16px;font-weight:650;letter-spacing:-.015em;line-height:1.3}
+.report-title span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.table-scroll{overflow-x:auto}
+table.rtable{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
+table.rtable th{
+  text-align:left;padding:12px 16px;font-size:11.5px;font-weight:650;color:var(--muted);letter-spacing:.02em;
+  border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--bg2) 40%,transparent);vertical-align:bottom;line-height:1.35;
+}
+table.rtable td{padding:13px 16px;border-bottom:1px solid var(--border);vertical-align:middle;color:var(--text2)}
+table.rtable tr:last-child td{border-bottom:0}
+table.rtable td.k{color:var(--text);font-weight:600}
+table.rtable th.c,table.rtable td.c{text-align:center}
+table.rtable th.r,table.rtable td.r{text-align:right}
+table.rtable tbody tr{transition:background .15s}
+table.rtable tbody tr:hover{background:color-mix(in srgb,var(--text) 3.5%,transparent)}
+table.rtable tr.total td{background:color-mix(in srgb,var(--accent) 7%,transparent);font-weight:650;color:var(--text);border-top:1px solid var(--border-strong)}
+.report-foot{padding:13px 24px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.5}
+.report-foot b{color:var(--text2);font-weight:600}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:54px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:650;letter-spacing:.01em}
+.pill.yes{background:rgba(48,209,88,.14);color:#4ade80;border:1px solid rgba(48,209,88,.28)}
+.pill.no{background:rgba(255,69,58,.13);color:#ff7a70;border:1px solid rgba(255,69,58,.28)}
+.pill.med-new{background:rgba(255,69,58,.14);color:#ff7a70;border:1px solid rgba(255,69,58,.3)}
+.pill.med-wait{background:rgba(255,193,7,.15);color:#ffc107;border:1px solid rgba(255,193,7,.32)}
+html[data-theme="light"] .pill.yes{color:#15803d}
+html[data-theme="light"] .pill.no{color:#b3261e}
+html[data-theme="light"] .pill.med-new{color:#b3261e}
+html[data-theme="light"] .pill.med-wait{color:#8a5a00}
+.pct-cell{display:flex;align-items:center;gap:12px;min-width:190px}
+.pct-bar{flex:1;height:6px;border-radius:99px;background:var(--elev2);overflow:hidden;position:relative;min-width:70px}
+.pct-bar i{display:block;height:100%;border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.pct-bar .tmark{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:var(--muted);opacity:.75}
+.pct-num{font-weight:650;color:var(--text);min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.prio-tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--text)}
+.prio-tag i{width:8px;height:8px;border-radius:50%;flex:none}
+
+/* register */
+.reg-controls{display:flex;gap:10px;flex-wrap:wrap;padding:16px 24px;border-bottom:1px solid var(--border);align-items:center}
+.reg-search{position:relative;flex:1;min-width:220px}
+.reg-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--faint);pointer-events:none}
+.reg-search input{padding-left:38px}
+.reg-controls .control{height:42px;border-radius:12px;font-size:13.5px}
+.reg-controls select.control{width:auto;min-width:150px;padding-right:32px;cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a93a3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;}
+.reg-count{font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+table.reg{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+table.reg th{
+  text-align:left;padding:10px 10px;font-size:10.5px;font-weight:650;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border);
+  background:var(--bg2);z-index:2;white-space:normal;line-height:1.25;vertical-align:bottom;
+}
+table.reg td{padding:10px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text2);overflow:hidden}
+table.reg tr:last-child td{border-bottom:0}
+table.reg tbody tr:hover{background:color-mix(in srgb,var(--text) 3.5%,transparent)}
+.reg-key{color:var(--accent2);font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
+.reg-sum{color:var(--text);line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.reg-svc{color:var(--muted);font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.reg-type{color:var(--text2);font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reg-date{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:11.5px;line-height:1.5}
+.reg-res-desc{font-size:11.5px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.tag{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:600;background:var(--elev2);color:var(--text2);white-space:nowrap;border:1px solid var(--border);max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.tag.p-high{background:rgba(255,159,10,.13);color:#ffb340;border-color:rgba(255,159,10,.25)}
+.tag.p-urgent{background:rgba(255,69,58,.14);color:#ff7a70;border-color:rgba(255,69,58,.3)}
+.tag.p-low{background:rgba(48,209,88,.1);color:#4ade80;border-color:rgba(48,209,88,.22)}
+.tag.st-closed{background:rgba(48,209,88,.12);color:#4ade80;border-color:rgba(48,209,88,.24)}
+.tag.st-open{background:rgba(47,124,255,.13);color:#7db1ff;border-color:rgba(47,124,255,.26)}
+html[data-theme="light"] .tag.st-closed{color:#15803d}
+html[data-theme="light"] .tag.p-high{color:#b45309}
+.reg-reset{height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+.reg-reset:hover:not(:disabled){color:var(--text);border-color:var(--border-strong);background:var(--elev)}
+.reg-reset:disabled{opacity:.35;cursor:default}
+.pager{display:flex;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+.pager .spacer{flex:1}
+.pager button{height:34px;min-width:34px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--elev);color:var(--text);cursor:pointer;font-size:13px;font-weight:600}
+.pager button:hover:not(:disabled){background:var(--elev2);border-color:var(--border-strong)}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager .pg-info{font-variant-numeric:tabular-nums}
+.empty{padding:38px 24px;text-align:center;color:var(--muted);font-size:13.5px}
+
+/* footer + toast */
+.foot{padding:26px 0 0;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--faint)}
+.foot span{display:inline-flex;align-items:center;gap:7px}
+.foot svg{width:13px;height:13px}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:100;opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;border:1px solid var(--border-strong);
+  background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(18px);box-shadow:0 18px 50px rgba(0,0,0,.45);
+  font-size:13.5px;font-weight:600;transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:17px;height:17px}
+.toast.ok svg{color:var(--green)}
+.toast.err svg{color:var(--red)}
+
+@media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .grid-2,.grid-2.rev{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:30px}
+  .auth-card{padding:28px 22px}
+  .form-grid{grid-template-columns:1fr}
+  .brand-sub{display:none}
+  .topbar .chip{display:none}
+  .donut-wrap{flex-direction:column;align-items:flex-start}
+  .pbars{gap:8px}
+}
+.field-hint{display:block;font-size:11.5px;color:var(--faint);margin-top:5px;line-height:1.35}
+  </style>
+</head>
+<body>
+
+<!-- =============================================================== AUTH -->
+<div id="view-auth">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-head">
+        <div class="logo">С</div>
+        <div>
+          <b>Калининградская область · GSS</b>
+          <span>МИС БАРС · сопровождение</span>
+        </div>
+      </div>
+      <h1>Оценка качества оказания услуг</h1>
+      <p class="lead">Укажите период и доступы к Jira — дашборд загрузит запросы, рассчитает показатели отчёта и подготовит файл Excel.</p>
+
+      <form id="auth-form" autocomplete="off" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-start">Дата начала выгрузки</label>
+            <input class="control" type="date" id="f-start" required>
+          </div>
+          <div class="field">
+            <label for="f-end">Дата окончания</label>
+            <input class="control" type="date" id="f-end" required>
+          </div>
+          <div class="field">
+            <label>Регионы</label>
+            <div style="display:flex;gap:12px;padding-top:6px">
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);cursor:pointer">
+                <input type="checkbox" id="f-reg-kaliningrad" value="Калининградская область" checked style="width:16px;height:16px">
+                Калининградская область
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);cursor:pointer">
+                <input type="checkbox" id="f-reg-chechen" value="Чеченская республика" style="width:16px;height:16px">
+                Чеченская республика
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-login">Логин Jira</label>
+            <input class="control" type="text" id="f-login" placeholder="i.gubarev" autocomplete="off" spellcheck="false" required>
+          </div>
+          <div class="field">
+            <label for="f-password">Пароль Jira</label>
+            <div class="pw-wrap">
+              <input class="control" type="password" id="f-password" placeholder="••••••••••" autocomplete="off" required>
+              <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Показать пароль" title="Показать пароль">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span>Логин и пароль используются только для запроса к Jira и не сохраняются на диске.</span>
+        </div>
+
+        <div class="period-preview" id="period-preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+          <span id="period-preview-text">Запросы будут загружены за период…</span>
+        </div>
+
+        <div class="auth-error hidden" id="auth-error">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+          <span id="auth-error-text"></span>
+        </div>
+
+        <div class="auth-actions">
+          <button type="submit" class="btn primary" id="auth-submit">
+            <span class="btn-label">Сформировать отчёт</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="auth-foot">Jira · medsd.bars.group · проект GSS</div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================================== LOADING -->
+<div id="view-loading" class="hidden">
+  <div class="loading-wrap">
+    <div class="loading-card">
+      <div class="ring">
+        <svg viewBox="0 0 76 76">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7cff"/><stop offset="1" stop-color="#64d2ff"/></linearGradient></defs>
+          <circle class="track" cx="38" cy="38" r="34"/>
+          <circle class="bar" cx="38" cy="38" r="34"/>
+        </svg>
+      </div>
+      <h3 id="loading-title">Загружаем данные из Jira…</h3>
+      <p id="loading-sub">Подключение к medsd.bars.group · проект GSS</p>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================================== DASHBOARD -->
+<div id="view-dash" class="hidden">
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand">
+        <div class="logo">С</div>
+        <div style="min-width:0">
+          <div class="brand-title">Оценка качества оказания услуг</div>
+          <div class="brand-sub" id="brand-sub">Калининградская область · GSS</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="chip"><span class="dot"></span><span id="chip-period">—</span></div>
+        <button class="btn ghost icon" id="theme-btn" title="Сменить тему" aria-label="Сменить тему">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="btn ghost" id="back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span>Параметры</span>
+        </button>
+        <button class="btn primary" id="export-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          <span>Скачать отчёт (.xlsx)</span>
+        </button>
+        <button class="btn primary" id="export-meddev-btn" title="Выгрузка в .xlsx только задач с непустой Задачей производства (MEDDEV): регион, номер сделки, ФИО, тикет GSS, задача, тема, команда ART, статус MEDDEV, обоснование для спринта">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          <span>MEDDEV (.xlsx)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap dash">
+    <div class="hero">
+      <div>
+        <h1>Оценка качества оказания услуг</h1>
+        <p id="hero-sub">—</p>
+      </div>
+      <div class="hero-right">
+        <div class="chip" id="hero-user-chip" style="display:none"><span id="hero-user"></span></div>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Запросы, решённые в нормативное время</div>
+          <div class="card-note">% от закрытых · по приоритетам</div>
+        </div>
+        <div class="pbars" id="pbars"></div>
+        <div class="legend">
+          <span><i style="background:var(--green)"></i>цель достигнута</span>
+          <span><i style="background:var(--red)"></i>цель не достигнута</span>
+          <span><i style="background:var(--muted);opacity:.6"></i>пунктир — целевое значение</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Статусы запросов</div>
+          <div class="card-note" id="status-note">—</div>
+        </div>
+        <div class="donut-wrap">
+          <div class="donut">
+            <svg viewBox="0 0 168 168" id="donut-svg"></svg>
+            <div class="donut-center"><div><b id="donut-total">0</b><span>запросов</span></div></div>
+          </div>
+          <div class="donut-legend" id="donut-legend"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2 rev">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Поступление запросов</div>
+          <div class="card-note" id="tl-note">по дням</div>
+        </div>
+        <svg class="tl-svg" id="tl-svg" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="tl-ticks" id="tl-ticks"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Топ функций и сервисов</div>
+          <div class="card-note">по числу запросов</div>
+        </div>
+        <div class="sbars" id="sbars"></div>
+      </div>
+    </div>
+
+    <div class="section-label">Таблицы отчёта</div>
+
+    <div class="card report-card">
+      <div class="report-title">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L19 8"/></svg></div>
+        <div>
+          <h3>Оценка качества оказания услуг. Расчет процента Запросов, решенных в нормативное время решения</h3>
+          <span>Формулы листа general_report, строки 1004–1008</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="rtable" id="t1" style="min-width:860px">
+          <thead>
+            <tr>
+              <th>Приоритет Запроса</th>
+              <th class="c">Qi закр.норм</th>
+              <th class="c">Qi закр.</th>
+              <th>Процент Запросов, решенных в нормативное время</th>
+              <th class="c">Целевое значение показателя</th>
+              <th class="c">Достижение целевого значения показателя (да/нет)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="report-foot">Процент считается только по <b>закрытым</b> запросам (заполнена дата решения): <b>Qi закр.норм ÷ Qi закр.</b>; если закрытых запросов приоритета нет — показатель 100 %. Запросы с нарушением SLA, которые ещё не закрыты, отражены в KPI «Нарушений SLA».</div>
+    </div>
+
+    <div class="card report-card">
+      <div class="report-title">
+        <div class="badge" style="background:rgba(255,159,10,.14);color:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4M12 17v.01"/></svg></div>
+        <div>
+          <h3>Оценка качества оказания услуг. Расчет числа «штрафных» Запросов</h3>
+          <span>Формулы листа general_report, строки 1011–1017</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="rtable" id="t2" style="min-width:780px">
+          <thead>
+            <tr>
+              <th>Приоритет Запроса</th>
+              <th class="c">Qi поступило</th>
+              <th class="c">Qi незакр.норм</th>
+              <th class="c">Qi закр.норм</th>
+              <th class="c">Целевое значение показателя Pi′</th>
+              <th class="c">Ni штраф</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="report-foot"><b>Ni штраф = ROUNDUP((Qi закр. × Pi′) − Qi закр.норм; 0)</b>, если целевое значение не достигнуто, иначе 0. <b>Qi незакр.норм</b> = Qi поступило − Qi закр. (все поступившие, по которым ещё не принято решение).</div>
+    </div>
+
+    <div class="section-label">Реестр запросов</div>
+
+    <div class="card report-card" style="margin-bottom:0">
+      <div class="reg-controls">
+        <div class="reg-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="control" type="search" id="reg-q" placeholder="Поиск по номеру, теме, сервису…">
+        </div>
+        <select class="control" id="reg-prio" aria-label="Приоритет"><option value="">Все приоритеты</option></select>
+        <select class="control" id="reg-status" aria-label="Статус"><option value="">Все статусы</option></select>
+        <select class="control" id="reg-sla" aria-label="SLA">
+          <option value="">SLA: любой</option>
+          <option value="Да">SLA: да</option>
+          <option value="Нет">SLA: нет</option>
+        </select>
+        <select class="control" id="f-prod-key" aria-label="Задача производства"><option value="">Задача производства: любая</option></select>
+        <select class="control" id="f-prod-status" aria-label="Статус MEDDEV"><option value="">Статус MEDDEV: любой</option></select>
+        <button type="button" class="reg-reset" id="reg-reset" disabled>Сбросить</button>
+        <span class="reg-count" id="reg-count"></span>
+      </div>
+      <div class="table-scroll">
+        <table class="reg" id="reg-table">
+          <colgroup>
+            <col style="width:104px"><col><col style="width:146px"><col style="width:96px"><col style="width:88px">
+            <col style="width:116px"><col style="width:116px"><col style="width:150px"><col style="width:156px"><col style="width:120px"><col style="width:58px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>№ запроса</th>
+              <th>Тема</th>
+              <th>Функция, Сервис</th>
+              <th>Тип запроса</th>
+              <th>Приоритет</th>
+              <th>Статус</th>
+              <th>Создан</th>
+              <th>Решение</th>
+              <th>Задача производства</th>
+              <th>Статус MEDDEV</th>
+              <th>SLA</th>
+            </tr>
+          </thead>
+          <tbody id="reg-body"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span class="pg-info" id="pg-info">—</span>
+        <span class="spacer"></span>
+        <select class="control" id="pg-size" style="height:34px;width:auto;padding:0 30px 0 12px;font-size:13px;border-radius:10px;appearance:none;cursor:pointer">
+          <option value="25">25 / стр.</option>
+          <option value="50">50 / стр.</option>
+          <option value="100">100 / стр.</option>
+        </select>
+        <button id="pg-prev">← Назад</button>
+        <button id="pg-next">Вперёд →</button>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Сформировано: <b id="foot-time">—</b></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Источник: Jira · medsd.bars.group · проект GSS</span>
+      <span id="foot-jql" style="max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span id="toast-text"></span></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var state = {
+    data: null,
+    page: 1,
+    pageSize: 25,
+    q: "",
+    prio: "",
+    status: "",
+    sla: "",
+    prodKey: "",
+    prodStatus: "",
+    params: null,
+    regions: ["Калининградская область"]
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  };
+  var fmtNum = function(n){ return Number(n || 0).toLocaleString("ru-RU"); };
+  var PRIO_COLORS = {"Неотложный":"#ff453a","Высокий":"#ff9f0a","Средний":"#2f7cff","Обычный":"#30d158"};
+  var STATUS_COLORS = {
+    "Закрыт":"#30d158", "Закрыта СТП":"#22a34a", "Закрыт СТП":"#22a34a",
+    "В работе":"#2f7cff", "В работе 3ЛП":"#5e8cff", "В работе ЗЛП":"#5e8cff",
+    "Анализ":"#bf5af2", "Приемка":"#64d2ff", "Ожидает тестирование":"#ffd60a",
+    "Запрос данных":"#40c8e0", "Согласование":"#64d2ff", "Открыт":"#2f7cff"
+  };
+  var STATUS_FALLBACK = ["#8e8e93","#ff9f0a","#40c8e0","#bf5af2","#5e5ce6","#64d2ff"];
+  function statusColor(name, idx){
+    if (STATUS_COLORS[name]) return STATUS_COLORS[name];
+    var l = String(name || "").toLowerCase();
+    if (l.indexOf("закрыт") === 0 || l.indexOf("выполнен") === 0) return "#30d158";
+    return STATUS_FALLBACK[idx % STATUS_FALLBACK.length];
+  }
+
+  /* ---------------- theme ---------------- */
+  function applyTheme(t){
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("samgmu_theme", t); } catch(e){}
+    var icon = $("theme-icon");
+    if (icon) {
+      icon.innerHTML = t === "dark"
+        ? '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
+        : '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>';
+    }
+  }
+  var savedTheme = "dark";
+  try { savedTheme = localStorage.getItem("samgmu_theme") || "dark"; } catch(e){}
+  applyTheme(savedTheme);
+  $("theme-btn").addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-theme");
+    applyTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  /* ---------------- views ---------------- */
+  function showView(name){
+    ["view-auth","view-loading","view-dash"].forEach(function(id){
+      $(id).classList.toggle("hidden", id !== name);
+    });
+    window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+  }
+
+  /* ---------------- date helpers ---------------- */
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function toIsoDate(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function parseIso(s){ var p = (s || "").split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function fmtRuDate(d){ return pad(d.getDate()) + "." + pad(d.getMonth()+1) + "." + d.getFullYear(); }
+  var MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+
+  function initDates(){
+    var now = new Date();
+    var end = toIsoDate(now);
+    var startDefault = "2026-09-30";
+    if (parseIso(end) < parseIso(startDefault)) startDefault = end;
+    $("f-start").value = startDefault;
+    $("f-end").value = end;
+    updatePreview();
+  }
+  function updatePreview(){
+    var s = $("f-start").value, e = $("f-end").value;
+    var el = $("period-preview-text");
+    if (!s || !e) { el.textContent = "Выберите даты периода."; return; }
+    var sd = parseIso(s), ed = parseIso(e);
+    if (ed < sd) { el.innerHTML = "Дата окончания раньше даты начала — проверьте период."; return; }
+    var jqlStart = new Date(sd.getTime()); jqlStart.setDate(jqlStart.getDate() + 1);
+    el.innerHTML = "Запросы будут загружены за период <b>" + fmtRuDate(jqlStart) + " — " + fmtRuDate(ed) +
+      "</b> · дата контракта/отчёта: <b>" + fmtRuDate(sd) + "</b>";
+  }
+  $("f-start").addEventListener("change", updatePreview);
+  $("f-end").addEventListener("change", updatePreview);
+
+  $("pw-toggle").addEventListener("click", function(){
+    var inp = $("f-password");
+    inp.type = inp.type === "password" ? "text" : "password";
+    this.title = inp.type === "password" ? "Показать пароль" : "Скрыть пароль";
+  });
+
+  /* ---------------- auth submit ---------------- */
+  function showAuthError(msg){
+    $("auth-error-text").textContent = msg;
+    $("auth-error").classList.remove("hidden");
+  }
+  function hideAuthError(){
+    $("auth-error").classList.add("hidden");
+  }
+  function setAuthLoading(on){
+    var btn = $("auth-submit");
+    btn.disabled = on;
+    btn.innerHTML = on
+      ? '<span class="spinner"></span><span>Запрашиваем Jira…</span>'
+      : '<span class="btn-label">Сформировать отчёт</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  }
+
+  function applyRegions(){
+    var boxes = document.querySelectorAll('#view-auth input[type="checkbox"][id^="f-reg-"]');
+    var selected = [];
+    boxes.forEach(function(cb){
+      if (cb.checked) selected.push(cb.value);
+    });
+    if (selected.length === 0) {
+      selected = ["Калининградская область"];
+      boxes.forEach(function(cb){
+        if (cb.value === "Калининградская область") cb.checked = true;
+      });
+    }
+    state.regions = selected;
+    var label = selected.length === 1 ? selected[0] : selected.join(" / ");
+    document.title = label + " · Оценка качества оказания услуг";
+    var headB = $("view-auth") && $("view-auth").querySelector(".auth-head b");
+    if (headB) headB.textContent = label + " · GSS";
+    var brandSub = $("brand-sub");
+    if (brandSub) brandSub.textContent = label + " · GSS";
+    var foot = $("view-auth") && $("view-auth").querySelector(".auth-foot");
+    if (foot) foot.textContent = "Jira · medsd.bars.group · проект GSS · " + label;
+  }
+
+  document.querySelectorAll('#view-auth input[type="checkbox"][id^="f-reg-"]').forEach(function(cb){
+    cb.addEventListener("change", applyRegions);
+  });
+
+  $("auth-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    hideAuthError();
+    var start = $("f-start").value, end = $("f-end").value;
+    var login = $("f-login").value.trim(), password = $("f-password").value;
+    if (!start || !end) { showAuthError("Укажите даты начала и окончания."); return; }
+    if (parseIso(end) < parseIso(start)) { showAuthError("Дата окончания не может быть раньше даты начала."); return; }
+    if (!login || !password) { showAuthError("Введите логин и пароль Jira."); return; }
+    applyRegions();
+    var regions = state.regions.length ? state.regions : ["Калининградская область"];
+
+    setAuthLoading(true);
+    showView("view-loading");
+    var t0 = Date.now();
+
+    fetch("/api/report", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({login:login, password:password, start:start, end:end, regions:regions})
+    }).then(function(resp){
+      return resp.json().then(function(body){ return {ok: resp.ok, status: resp.status, body: body}; });
+    }).then(function(r){
+      if (!r.ok || r.body.error) {
+        throw new Error(r.body && r.body.error ? r.body.error : ("Ошибка сервера (" + r.status + ")"));
+      }
+      var wait = 900 - (Date.now() - t0);
+      setTimeout(function(){
+        state.data = r.body;
+        buildProdFilters();
+        state.params = {login: login, start: start, end: end};
+        state.page = 1; state.q = ""; state.prio = ""; state.status = ""; state.sla = "";
+        $("reg-q").value = "";
+        renderDash();
+        showView("view-dash");
+        setAuthLoading(false);
+      }, Math.max(0, wait));
+    }).catch(function(err){
+      setAuthLoading(false);
+      showView("view-auth");
+      showAuthError(err && err.message ? err.message : "Не удалось получить данные.");
+    });
+  });
+
+  /* ---------------- back ---------------- */
+  $("back-btn").addEventListener("click", function(){
+    $("f-password").value = "";
+    showView("view-auth");
+    hideAuthError();
+  });
+
+  /* ---------------- toast ---------------- */
+  var toastTimer = null;
+  function toast(msg, kind){
+    var t = $("toast");
+    t.className = "toast " + (kind || "ok");
+    $("toast-text").textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+
+  /* ================================================================ RENDER */
+  function renderDash(){
+    var d = state.data, m = d.meta;
+    $("chip-period").textContent = m.period_start + " — " + m.period_end;
+    $("brand-sub").textContent = m.org + " · " + m.project;
+    $("hero-sub").textContent = m.period_label;
+    $("foot-time").textContent = m.generated_at;
+    $("foot-jql").textContent = m.jql ? ("JQL: " + m.jql) : "";
+    $("foot-jql").title = m.jql || "";
+    if (m.user) { $("hero-user").textContent = m.user; $("hero-user-chip").style.display = ""; }
+
+    renderKpis();
+    renderPriorityBars();
+    renderDonut();
+    renderTimeline();
+    renderServices();
+    renderTable1();
+    renderTable2();
+    initRegisterFilters();
+    renderRegister();
+  }
+
+  /* ---- KPI ---- */
+  function iconSvg(name){
+    var icons = {
+      inbox:'<path d="M4 13l2.4-7.2A2 2 0 0 1 8.3 4.4h7.4a2 2 0 0 1 1.9 1.4L20 13v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4z"/><path d="M4 13h4.5l1.2 2h4.6l1.2-2H20"/>',
+      check:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.3l2.4 2.4 4.6-4.9"/>',
+      clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+      alert:'<path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4M12 17v.01"/>',
+      shield:'<path d="M12 3l7.5 3v5.6c0 4.4-3 8.2-7.5 9.4-4.5-1.2-7.5-5-7.5-9.4V6L12 3z"/><path d="M9 12.2l2 2 4-4.2"/>'
+    };
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (icons[name] || "") + '</svg>';
+  }
+
+  function renderKpis(){
+    var k = state.data.kpi, m = state.data.meta;
+    var cards = [
+      {label:"Всего запросов", value: fmtNum(k.total), sub: "за период " + m.period_start + " — " + m.period_end, icon:"inbox", color:"var(--accent)", bar: null,
+       tip:"Все запросы из Jira за выбранный период (проект GSS, без «Запросов на изменение/доработку»)"},
+      {label:"Закрыто", value: fmtNum(k.closed), sub: "в работе: <b>" + fmtNum(k.open) + "</b> · " + (k.total ? (k.closed / k.total * 100).toFixed(0) : 0) + "% от всех", icon:"check", color:"var(--green)", bar: k.total ? (k.closed / k.total * 100) : 0,
+       tip:"Доля закрытых запросов от общего числа: полоса = закрытые / все"},
+      {label:"В нормативное время", value: k.on_time_pct.toFixed(1) + "<small>%</small>", sub: k.on_time + " из " + k.closed + " закрытых", icon:"clock", color: k.on_time_pct >= 90 ? "var(--green)" : "var(--orange)", bar: k.on_time_pct,
+       tip:"Процент закрытых запросов с соблюдением нормативного времени (поле J = «Да») — как в таблице 1 отчёта"},
+      {label:"Штрафных запросов", value: fmtNum(k.penalty), sub: k.penalty === 0 ? "<b style='color:var(--green)'>штрафов нет</b>" : (k.penalty + " из " + fmtNum(k.total) + " запросов"), icon:"alert", color: k.penalty === 0 ? "var(--green)" : "var(--red)", bar: k.total ? Math.min(100, k.penalty / k.total * 100) : 0,
+       tip:"Сумма Ni штраф по таблице 2 отчёта (штрафные запросы по приоритетам)"},
+      {label:"Нарушений SLA", value: fmtNum(k.sla_breaches), sub: "из " + fmtNum(k.total) + " запросов · «Соблюдение» = Нет", icon:"shield", color: k.sla_breaches ? "var(--orange)" : "var(--green)", bar: k.total ? (k.sla_breaches / k.total * 100) : 0,
+       tip:"Число запросов с отметкой нарушения нормативного времени (включая ещё не закрытые) — влияет на колонку J отчёта"}
+    ];
+    $("kpis").innerHTML = cards.map(function(c, i){
+      return '<div class="kpi" style="--k:' + c.color + ';--i:' + i + '" title="' + esc(c.tip) + '">' +
+        '<div class="kpi-top"><div class="kpi-label">' + esc(c.label) + '</div><div class="kpi-ico">' + iconSvg(c.icon) + '</div></div>' +
+        '<div class="kpi-value num">' + c.value + '</div>' +
+        '<div class="kpi-sub">' + c.sub + '</div>' +
+        (c.bar === null ? '' : '<div class="kpi-bar"><i data-w="' + Math.max(0, Math.min(100, c.bar)) + '"></i></div>') +
+      '</div>';
+    }).join("");
+    requestAnimationFrame(function(){
+      document.querySelectorAll(".kpi-bar i").forEach(function(el){ el.style.width = el.getAttribute("data-w") + "%"; });
+    });
+  }
+
+  /* ---- priority bars ---- */
+  function renderPriorityBars(){
+    var arr = state.data.charts.by_priority;
+    $("pbars").innerHTML = arr.map(function(p, i){
+      var ok = p.achieved === "да";
+      var c1 = ok ? "rgba(48,209,88,.95)" : "rgba(255,69,58,.95)";
+      var c2 = ok ? "rgba(48,209,88,.35)" : "rgba(255,69,58,.35)";
+      var has = p.closed > 0;
+      var h = has ? Math.max(2, Math.min(100, p.pct)) : 0;
+      return '<div class="pbar" title="' + esc(p.priority + ": " + p.closed_on_time + " из " + p.closed + " закрытых в срок") + '">' +
+        '<div class="pbar-val num" style="color:' + (has ? (ok ? "var(--green)" : "var(--red)") : "var(--muted)") + '">' + (has ? p.pct.toFixed(1) + "%" : "н/д") + '</div>' +
+        '<div class="pbar-track">' +
+          '<div class="pbar-fill" data-h="' + h + '" style="--c1:' + c1 + ';--c2:' + c2 + ';opacity:' + (has ? 1 : .25) + '"></div>' +
+          (has ? '<div class="pbar-target"' + (i === 0 ? ' data-label="цель ' + p.target + '%"' : '') + ' style="bottom:' + p.target + '%"></div>' : '') +
+        '</div>' +
+        '<div class="pbar-name">' + esc(p.priority) + '<div class="pbar-sub">' + p.closed_on_time + ' / ' + p.closed + '</div></div>' +
+      '</div>';
+    }).join("");
+    requestAnimationFrame(function(){
+      document.querySelectorAll(".pbar-fill").forEach(function(el){ el.style.height = el.getAttribute("data-h") + "%"; });
+    });
+  }
+
+  /* ---- donut ---- */
+  function renderDonut(){
+    var arr = state.data.charts.by_status.slice();
+    var maxItems = 6;
+    var rest = 0;
+    if (arr.length > maxItems) {
+      rest = arr.slice(maxItems).reduce(function(s, x){ return s + x.count; }, 0);
+      arr = arr.slice(0, maxItems);
+    }
+    var total = arr.reduce(function(s, x){ return s + x.count; }, 0) + rest;
+    var svg = $("donut-svg");
+    var r = 64, c = 2 * Math.PI * r, offset = 0, gap = total > 1 ? 1.2 : 0;
+    var cs = c / Math.max(total, 1);
+    var html = '<circle cx="84" cy="84" r="' + r + '" stroke="var(--elev2)" style="stroke-width:16"></circle>';
+    var colors = arr.map(function(item, i){ return statusColor(item.name, i); });
+    arr.forEach(function(item, i){
+      var len = item.count * cs - gap;
+      if (len < 0.5) len = Math.min(0.5, item.count * cs);
+      html += '<circle cx="84" cy="84" r="' + r + '" stroke="' + colors[i] + '" ' +
+        'stroke-dasharray="' + len.toFixed(2) + ' ' + (c - len).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '"></circle>';
+      offset += item.count * cs;
+    });
+    if (rest > 0) {
+      var len2 = rest * cs - gap;
+      html += '<circle cx="84" cy="84" r="' + r + '" stroke="#4a5260" ' +
+        'stroke-dasharray="' + len2.toFixed(2) + ' ' + (c - len2).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '"></circle>';
+    }
+    svg.innerHTML = html;
+    $("donut-total").textContent = fmtNum(total);
+    $("status-note").textContent = "статусов: " + state.data.charts.by_status.length;
+
+    var leg = arr.map(function(item, i){
+      var pct = total ? (item.count / total * 100).toFixed(0) : 0;
+      return '<div class="dl-row" title="' + esc(item.name) + '"><i style="background:' + colors[i] + '"></i>' +
+        '<span class="dl-name">' + esc(item.name) + '</span><span class="dl-val">' + item.count + ' · ' + pct + '%</span></div>';
+    }).join("");
+    if (rest > 0) {
+      leg += '<div class="dl-row"><i style="background:#4a5260"></i>' +
+        '<span class="dl-name">Прочие</span><span class="dl-val">' + rest + ' · ' + (total ? (rest / total * 100).toFixed(0) : 0) + '%</span></div>';
+    }
+    $("donut-legend").innerHTML = leg;
+  }
+
+  /* ---- timeline ---- */
+  function renderTimeline(){
+    var tl = state.data.charts.timeline || [];
+    var svg = $("tl-svg"), ticks = $("tl-ticks");
+    $("tl-note").textContent = state.data.charts.timeline_kind === "month" ? "по месяцам" : "по дням";
+    if (!tl.length) { svg.innerHTML = ""; ticks.innerHTML = ""; return; }
+    var W = 640, H = 200, padL = 8, padR = 8, padT = 18, padB = 16;
+    var maxV = Math.max.apply(null, tl.map(function(x){ return x.count; }));
+    if (maxV < 1) maxV = 1;
+    var n = tl.length;
+    var x = function(i){ return n === 1 ? W / 2 : padL + (W - padL - padR) * i / (n - 1); };
+    var y = function(v){ return padT + (H - padT - padB) * (1 - v / maxV); };
+    var pts = tl.map(function(p, i){ return [x(i), y(p.count)]; });
+    var line = pts.map(function(p, i){ return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    var area = line + " L" + pts[pts.length-1][0].toFixed(1) + " " + (H - padB) + " L" + pts[0][0].toFixed(1) + " " + (H - padB) + " Z";
+    var grid = "";
+    for (var g = 0; g <= 2; g++) {
+      var gy = padT + (H - padT - padB) * g / 2;
+      grid += '<line x1="0" x2="' + W + '" y1="' + gy + '" y2="' + gy + '" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 5"/>';
+      grid += '<text x="' + (W - 2) + '" y="' + (gy - 5) + '" text-anchor="end" font-size="10" fill="var(--faint)">' + Math.round(maxV * (1 - g / 2)) + '</text>';
+    }
+    var dots = pts.map(function(p, i){
+      var show = n <= 40 || (i % Math.ceil(n / 24) === 0) || i === n - 1;
+      return show ? '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.6" fill="var(--accent2)"><title>' + esc(tl[i].label + ": " + tl[i].count) + '</title></circle>' : "";
+    }).join("");
+    svg.innerHTML =
+      '<defs><linearGradient id="tlg" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="rgba(47,124,255,.42)"/><stop offset="1" stop-color="rgba(47,124,255,0)"/></linearGradient></defs>' +
+      grid +
+      '<path d="' + area + '" fill="url(#tlg)"/>' +
+      '<path d="' + line + '" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' +
+      dots;
+    // axis ticks
+    function lab(s){
+      if (state.data.charts.timeline_kind === "month") {
+        var p = s.split("-");
+        return MONTHS[(+p[1] || 1) - 1].slice(0, 3) + " " + p[0].slice(2);
+      }
+      var q = s.split("-");
+      return q[2] + "." + q[1];
+    }
+    var count = Math.min(6, n), idxs = [];
+    for (var t = 0; t < count; t++) idxs.push(Math.round(t * (n - 1) / Math.max(1, count - 1)));
+    var seen = {};
+    var uniq = idxs.filter(function(i){ if (seen[i]) return false; seen[i] = 1; return true; });
+    ticks.innerHTML = uniq.map(function(i){ return '<span>' + esc(lab(tl[i].label)) + '</span>'; }).join("");
+  }
+
+  /* ---- services ---- */
+  function renderServices(){
+    var arr = state.data.charts.by_service || [];
+    if (!arr.length) { $("sbars").innerHTML = '<div class="empty">Нет данных</div>'; return; }
+    var max = Math.max.apply(null, arr.map(function(x){ return x.count; })) || 1;
+    $("sbars").innerHTML = arr.map(function(s){
+      return '<div class="sbar" title="' + esc(s.name) + '">' +
+        '<div class="sbar-name">' + esc(s.name) + '</div>' +
+        '<div class="sbar-track"><i data-w="' + (s.count / max * 100) + '"></i></div>' +
+        '<b>' + s.count + '</b></div>';
+    }).join("");
+    requestAnimationFrame(function(){
+      document.querySelectorAll(".sbar-track i").forEach(function(el){ el.style.width = el.getAttribute("data-w") + "%"; });
+    });
+  }
+
+  /* ---- tables ---- */
+  function prioDot(p){
+    var c = PRIO_COLORS[p] || "var(--muted)";
+    return '<span class="prio-tag"><i style="background:' + c + '"></i>' + esc(p) + '</span>';
+  }
+  function renderTable1(){
+    var rows = state.data.table1;
+    var tb = $("t1").querySelector("tbody");
+    tb.innerHTML = rows.map(function(r){
+      var ok = r.achieved === "да";
+      var has = r.closed > 0;
+      var color = ok ? "var(--green)" : "var(--red)";
+      return '<tr>' +
+        '<td class="k">' + prioDot(r.priority) + '</td>' +
+        '<td class="c num" style="color:var(--text)">' + r.closed_on_time + '</td>' +
+        '<td class="c num">' + r.closed + '</td>' +
+        '<td><div class="pct-cell"><div class="pct-bar"><i data-w="' + (r.pct * 100) + '" style="background:' + color + '"></i><span class="tmark" style="left:' + (r.target * 100) + '%"></span></div>' +
+          '<span class="pct-num">' + (r.pct * 100).toFixed(1).replace(".", ",") + '%</span></div></td>' +
+        '<td class="c num">' + r.target_display + '%</td>' +
+        '<td class="c"><span class="pill ' + (ok ? "yes" : "no") + '">' + esc(r.achieved) + '</span></td>' +
+      '</tr>';
+    }).join("");
+    requestAnimationFrame(function(){
+      $("t1").querySelectorAll(".pct-bar i").forEach(function(el){ el.style.width = el.getAttribute("data-w") + "%"; });
+    });
+  }
+  function renderTable2(){
+    var rows = state.data.table2, tot = state.data.totals;
+    var tb = $("t2").querySelector("tbody");
+    var html = rows.map(function(r){
+      return '<tr>' +
+        '<td class="k">' + prioDot(r.priority) + '</td>' +
+        '<td class="c num">' + r.incoming + '</td>' +
+        '<td class="c num">' + r.not_closed_norm + '</td>' +
+        '<td class="c num">' + r.closed_norm + '</td>' +
+        '<td class="c num">' + r.target_display + '%</td>' +
+        '<td class="c num" style="font-weight:700;color:' + (r.penalty > 0 ? "var(--red)" : "var(--green)") + '">' + r.penalty + '</td>' +
+      '</tr>';
+    }).join("");
+    html += '<tr class="total"><td>Итого:</td><td class="c num">' + tot.incoming + '</td><td class="c num">' + tot.not_closed_norm +
+      '</td><td class="c num">' + tot.closed_norm + '</td><td></td><td class="c num" style="color:' + (tot.penalty > 0 ? "var(--red)" : "var(--green)") + '">' + tot.penalty + '</td></tr>';
+    tb.innerHTML = html;
+  }
+
+  /* ---- register ---- */
+  function initRegisterFilters(){
+    var rows = state.data.rows;
+    var prios = [], statuses = [], seenP = {}, seenS = {};
+    rows.forEach(function(r){
+      if (r.priority && !seenP[r.priority]) { seenP[r.priority] = 1; prios.push(r.priority); }
+      if (r.status && !seenS[r.status]) { seenS[r.status] = 1; statuses.push(r.status); }
+    });
+    var order = ["Неотложный","Высокий","Средний","Обычный"];
+    prios.sort(function(a,b){ var ia = order.indexOf(a), ib = order.indexOf(b); return (ia<0?9:ia) - (ib<0?9:ib); });
+    $("reg-prio").innerHTML = '<option value="">Все приоритеты</option>' + prios.map(function(p){ return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join("");
+    $("reg-status").innerHTML = '<option value="">Все статусы</option>' + statuses.map(function(s){ return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join("");
+    $("reg-prio").value = ""; $("reg-status").value = ""; $("reg-sla").value = "";
+  }
+
+  function filteredRows(){
+    var rows = state.data.rows;
+    var q = state.q.trim().toLowerCase();
+    return rows.filter(function(r){
+      if (state.prio && r.priority !== state.prio) return false;
+      if (state.status && r.status !== state.status) return false;
+      if (state.sla && (r.sla || "") !== state.sla) return false;
+      if (state.prodKey && (r.prod_key || r.prod || "") !== state.prodKey) return false;
+      if (state.prodStatus && (r.prod_status || r.prod_state || "") !== state.prodStatus) return false;
+      if (q) {
+        var hay = (r.key + " " + r.summary + " " + r.service + " " + r.issuetype + " " + r.status + " " + r.priority + " " + (r.prod_key || r.prod || "") + " " + (r.prod_status || r.prod_state || "")).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function prioClass(p){
+    if (p === "Неотложный") return "p-urgent";
+    if (p === "Высокий") return "p-high";
+    if (p === "Обычный") return "p-low";
+    return "";
+  }
+  function statusClass(s){
+    if (!s) return "";
+    var low = s.toLowerCase();
+    if (low.indexOf("закрыт") === 0) return "st-closed";
+    return "st-open";
+  }
+
+  function prodCell(r){
+    var pk = r.prod_key || r.prod || "";
+    var ps = r.prod_status || r.prod_state || "";
+    if (pk) {
+      var parts = String(pk).split(";").filter(Boolean);
+      var out = parts.map(function(p){
+        p = p.trim();
+        var href = "";
+        if (/^https?:\/\//i.test(p)) { href = p; }
+        else if (/^[A-Za-z][\w.\-]*-\d+$/.test(p)) { href = "https://jira-medmis.bars.group/browse/" + encodeURIComponent(p); }
+        var link = href
+          ? '<a class="reg-key" href="' + esc(href) + '" target="_blank" rel="noopener" title="Открыть ' + esc(p) + '">' + esc(p) + '</a>'
+          : '<span class="reg-key">' + esc(p) + '</span>';
+        return '<div class="reg-res-desc">' + link + '</div>';
+      }).join("");
+      return out;
+    }
+    return '<div class="reg-date" style="color:var(--faint)">—</div>';
+  }
+
+  function prodStatusCell(r){
+    var ps = r.prod_status || r.prod_state || "";
+    var low = String(ps).toLowerCase();
+    var cls;
+    if (low.indexOf("нов") !== -1) { cls = "med-new"; }
+    else if (low.indexOf("решен") !== -1 || low.indexOf("закрыт") !== -1 || low.indexOf("выполнен") !== -1 || low.indexOf("готово") !== -1 || low.indexOf("ожидание патча") !== -1) { cls = "yes"; }
+    else { cls = "med-wait"; }
+    return ps
+      ? '<span class="pill ' + cls + '" style="min-width:34px;padding:2px 7px;font-size:10.5px" title="' + esc(String(ps).trim()) + '">' + esc(String(ps).trim()) + '</span>'
+      : '<div class="reg-date" style="color:var(--faint)">—</div>';
+  }
+
+  function meddevExportBtn(){
+    return '<button class="btn primary" id="export-meddev-btn" title="Выгрузить в .xlsx только задачи с непустой Задачей производства" style="margin-left:6px">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>' +
+      '<span>MEDDEV (.xlsx)</span></button>';
+  }
+
+  function buildProdFilters(){
+    var rows = (state.data && state.data.rows) || [];
+    var keys = [], sts = [];
+    rows.forEach(function(r){
+      var k = r.prod_key || r.prod || "";
+      var st = r.prod_status || r.prod_state || "";
+      if (k && keys.indexOf(k) === -1) keys.push(k);
+      if (st && sts.indexOf(st) === -1) sts.push(st);
+    });
+    var sk = $("f-prod-key"), ss = $("f-prod-status");
+    if (!sk || !ss) return;
+    var hk = sk.value, hs = ss.value;
+    sk.innerHTML = '<option value="">Задача производства: любая</option>' +
+      keys.map(function(k){ return '<option value="' + esc(k) + '"' + (hk === k ? " selected" : "") + ">" + esc(k) + "</option>"; }).join("");
+    ss.innerHTML = '<option value="">Статус MEDDEV: любой</option>' +
+      sts.map(function(st){ return '<option value="' + esc(st) + '"' + (hs === st ? " selected" : "") + ">" + esc(st) + "</option>"; }).join("");
+  }
+
+  function renderRegister(){
+    var rows = filteredRows();
+    var total = rows.length;
+    var size = state.pageSize;
+    var pages = Math.max(1, Math.ceil(total / size));
+    if (state.page > pages) state.page = pages;
+    var from = (state.page - 1) * size;
+    var slice = rows.slice(from, from + size);
+    var body = $("reg-body");
+    if (!slice.length) {
+      body.innerHTML = '<tr><td colspan="11"><div class="empty">Ничего не найдено — измените условия поиска.</div></td></tr>';
+    } else {
+      body.innerHTML = slice.map(function(r){
+        var safeKey = encodeURIComponent(r.key || "");
+        var resLine = r.resolved
+          ? '<div class="reg-date">' + esc(r.resolved) + '</div>'
+          : '<div class="reg-date" style="color:var(--faint)">не решён</div>';
+        return '<tr>' +
+          '<td><a class="reg-key" href="https://medsd.bars.group/browse/' + safeKey + '" target="_blank" rel="noopener" title="Открыть ' + esc(r.key) + ' в Jira">' + esc(r.key) + '</a></td>' +
+          '<td><div class="reg-sum" title="' + esc(r.summary) + '">' + esc(r.summary) + '</div></td>' +
+          '<td><div class="reg-svc" title="' + esc(r.service) + '">' + esc(r.service) + '</div></td>' +
+          '<td><div class="reg-type" title="' + esc(r.issuetype) + '">' + esc(r.issuetype) + '</div></td>' +
+          '<td><span class="tag ' + prioClass(r.priority) + '">' + esc(r.priority || "—") + '</span></td>' +
+          '<td><span class="tag ' + statusClass(r.status) + '" title="' + esc(r.status) + '">' + esc(r.status || "—") + '</span></td>' +
+          '<td><div class="reg-date">' + esc(r.created || "—") + '</div></td>' +
+          '<td>' + resLine + '<div class="reg-res-desc" title="' + esc(r.resolution) + '">' + esc(r.resolution) + '</div></td>' +
+          '<td>' + prodCell(r) + '</td>' +
+          '<td>' + prodStatusCell(r) + '</td>' +
+          '<td><span class="pill ' + (r.sla === "Да" ? "yes" : "no") + '" style="min-width:40px;padding:3px 8px;font-size:11px">' + esc(r.sla) + '</span></td>' +
+        '</tr>';
+      }).join("");
+    }
+    var hasFilter = !!(state.q || state.prio || state.status || state.sla);
+    $("reg-reset").disabled = !hasFilter;
+    $("reg-count").textContent = "Найдено: " + fmtNum(total) + (total ? " · стр. " + state.page + " из " + pages : "");
+    $("pg-info").textContent = total ? ("Показано " + (from + 1) + "–" + Math.min(from + size, total) + " из " + fmtNum(total)) : "0 записей";
+    $("pg-prev").disabled = state.page <= 1;
+    $("pg-next").disabled = state.page >= pages;
+  }
+
+  $("reg-reset").addEventListener("click", function(){
+    state.q = ""; state.prio = ""; state.status = ""; state.sla = ""; state.page = 1;
+    state.prodKey = ""; state.prodStatus = "";
+    $("reg-q").value = ""; $("reg-prio").value = ""; $("reg-status").value = ""; $("reg-sla").value = "";
+    $("f-prod-key").value = ""; $("f-prod-status").value = "";
+    renderRegister();
+  });
+
+  var qTimer = null;
+  $("reg-q").addEventListener("input", function(){
+    clearTimeout(qTimer);
+    var v = this.value;
+    qTimer = setTimeout(function(){ state.q = v; state.page = 1; renderRegister(); }, 160);
+  });
+  $("reg-prio").addEventListener("change", function(){ state.prio = this.value; state.page = 1; renderRegister(); });
+  $("reg-status").addEventListener("change", function(){ state.status = this.value; state.page = 1; renderRegister(); });
+  $("reg-sla").addEventListener("change", function(){ state.sla = this.value; state.page = 1; renderRegister(); });
+  $("f-prod-key").addEventListener("change", function(){ state.prodKey = this.value; state.page = 1; renderRegister(); });
+  $("f-prod-status").addEventListener("change", function(){ state.prodStatus = this.value; state.page = 1; renderRegister(); });
+  $("pg-size").addEventListener("change", function(){ state.pageSize = parseInt(this.value, 10) || 25; state.page = 1; renderRegister(); });
+  $("pg-prev").addEventListener("click", function(){ if (state.page > 1) { state.page--; renderRegister(); document.querySelector('.reg').scrollIntoView({behavior:"smooth", block:"start"}); } });
+  $("pg-next").addEventListener("click", function(){ state.page++; renderRegister(); document.querySelector('.reg').scrollIntoView({behavior:"smooth", block:"start"}); });
+
+  /* ---------------- export ---------------- */
+  $("export-btn").addEventListener("click", function(){
+    if (!state.data || !state.params) return;
+    var btn = this;
+    var original = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span><span>Формируем файл…</span>';
+
+    var rows = state.data.rows.map(function(r){
+      return {service:r.service, key:r.key, summary:r.summary, issuetype:r.issuetype, priority:r.priority,
+              status:r.status, created:r.created, resolved:r.resolved, resolution:r.resolution, sla:r.sla,
+              prod_key:r.prod_key || r.prod || "", prod_status:r.prod_status || r.prod_state || ""};
+    });
+    fetch("/api/export", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({rows: rows, start: state.params.start, end: state.params.end, regions: state.regions || ["Калининградская область"]})
+    }).then(function(resp){
+      if (!resp.ok) {
+        return resp.json().then(function(b){ throw new Error(b.error || "Не удалось сформировать файл"); });
+      }
+      return resp.blob().then(function(blob){ return {blob: blob}; });
+    }).then(function(res){
+      var url = URL.createObjectURL(res.blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = state.data.meta.filename || "отчет по этапу.xlsx";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+      toast("Отчёт скачан: " + (state.data.meta.filename || "xlsx"), "ok");
+    }).catch(function(err){
+      toast(err && err.message ? err.message : "Ошибка выгрузки", "err");
+    }).finally(function(){
+      btn.disabled = false;
+      btn.innerHTML = original;
+    });
+  });
+
+  $("export-meddev-btn").addEventListener("click", function(){
+    if (!state.data || !state.params) { toast("Сначала сформируйте отчёт", "err"); return; }
+    var btn = this;
+    var original = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span><span>Формируем MEDDEV…</span>';
+
+    var rows = state.data.rows.map(function(r){
+      return {key:r.key || "", summary:r.summary || "", prod_key:r.prod_key || r.prod || "", prod_status:r.prod_status || r.prod_state || "", prod_art:r.prod_art || ""};
+    });
+
+    fetch("/api/export-meddev", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({rows: rows, regions: state.regions || ["Калининградская область"]})
+    }).then(function(resp){
+      if (!resp.ok) {
+        return resp.json().then(function(b){ throw new Error(b.error || "Не удалось сформировать файл"); });
+      }
+      return resp.blob().then(function(blob){ return {blob: blob}; });
+    }).then(function(res){
+      var url = URL.createObjectURL(res.blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = (state.data.meta && state.data.meta.filename) ? state.data.meta.filename.replace("отчет по этапу", "MEDDEV выгрузка").replace(".xlsx", ".xlsx") : "MEDDEV выгрузка.xlsx";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+      toast("MEDDEV-выгрузка скачана", "ok");
+    }).catch(function(err){
+      toast(err && err.message ? err.message : "Ошибка выгрузки", "err");
+    }).finally(function(){
+      btn.disabled = false;
+      btn.innerHTML = original;
+    });
+  });
+
+  /* ---------------- init ---------------- */
+  applyRegions();
+  showView("view-auth");
+  initDates();
+})();
+</script>
+</body>
+</html>
